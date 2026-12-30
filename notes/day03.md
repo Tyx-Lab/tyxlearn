@@ -4,6 +4,7 @@
 - 字符计数：用 `strs.count()` 打擂台，输出出现次数最多的字符（`b`，4 次）；缺点是重复调用 `.count()`，复杂度 O(n²)，可改字典一次遍历。
 - KV cache 大小计算：Qwen3-1.7B（28 层、8 个 KV 头、head_dim=128），seq_len=2048、batch=1、FP16（2 字节）→ **224 MB**。
   - 公式：`2 × layers × batch × seq_len × kv_heads × head_dim × bytes_per / 1024²`
+- 进阶练习·两数之和：字典一次遍历，`seen` 记录“见过的数 → 下标”，对每个 `nums[i]` 查 `target - nums[i]` 是否在 `seen` 中，命中则返回 `[seen[need], i]`，否则把当前数存进 `seen`。示例 `nums=[11, 2, 15, 7]`、`target=9` 返回 `[1, 3]`（2 + 7 = 9），时间复杂度 O(n)。
 
 ## Prefix Cache 实验（llama.cpp）
 - 说明：`code/bench_prefix.py` 由 AI 辅助编写，用户负责运行、调试与实验数据记录。

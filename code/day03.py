@@ -22,3 +22,19 @@ def KV_cache_MB(layers, kv_heads, head_dim, seq_len, batch, bytes_per):
 if __name__ == "__main__":
     a = KV_cache_MB(layers=28, kv_heads=8, head_dim=128, seq_len=2048, batch=1, bytes_per=2)
     print(str(a) + " MB")
+
+
+# 进阶练习：两数之和（字典一次遍历）
+def two_sum(nums, target):
+    seen = {}  # 见过的数 -> 下标
+    for i in range(len(nums)):
+        need = target - nums[i]
+        if need in seen:
+            return [seen[need], i]
+        seen[nums[i]] = i
+    return []
+
+
+nums = [11, 2, 15, 7]
+target = 9
+print(two_sum(nums, target))
